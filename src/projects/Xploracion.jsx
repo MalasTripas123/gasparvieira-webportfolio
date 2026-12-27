@@ -1,6 +1,5 @@
 import {
   ProjectBulletList,
-  ProjectMediaGrid,
   ProjectReadme,
   ProjectSection,
 } from "./ProjectDetailLayout.jsx";
@@ -35,18 +34,6 @@ export function XploracionDetail({ lang }) {
           }
         />
       </ProjectSection>
-
-      <ProjectMediaGrid
-        items={[
-          {
-            src: "/xploracion-preview.png",
-            alt: "Xploración preview",
-            caption: isES
-              ? "Vista previa principal del juego."
-              : "Main game preview.",
-          },
-        ]}
-      />
 
       <ProjectSection title={isES ? "Manual / instrucciones" : "Manual / instructions"}>
         <ProjectReadme>

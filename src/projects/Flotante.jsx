@@ -1,6 +1,5 @@
 import {
   ProjectBulletList,
-  ProjectMediaGrid,
   ProjectReadme,
   ProjectSection,
 } from "./ProjectDetailLayout.jsx";
@@ -36,24 +35,12 @@ export function FlotanteDetail({ lang }) {
         />
       </ProjectSection>
 
-      <ProjectMediaGrid
-        items={[
-          {
-            src: "/flotante-preview.png",
-            alt: "Flotante preview",
-            caption: isES
-              ? "Vista previa de la aplicación de escritorio."
-              : "Desktop app preview.",
-          },
-        ]}
-      />
-
       <ProjectSection title={isES ? "Descarga y uso" : "Download and usage"}>
         <ProjectReadme>
           <p>
             {isES
-              ? "El modal conserva el acceso de descarga directa. Este archivo puede sumar instrucciones de instalación, notas de versión, capturas animadas y problemas conocidos."
-              : "The modal keeps the direct download action. This file can include installation instructions, release notes, animated screenshots, and known issues."}
+              ? "Puedes descargar Flotante en formato ZIP desde el enlace de esta ficha."
+              : "You can download Flotante as a ZIP file from the link in this project panel."}
           </p>
         </ProjectReadme>
       </ProjectSection>

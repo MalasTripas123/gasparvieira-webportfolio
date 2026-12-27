@@ -6,10 +6,8 @@ import {
   MapPin,
   Mail,
   MessageSquare,
-  ChevronRight,
+  ChevronDown,
   Database,
-  ExternalLink,
-  BookOpen,
   Wrench,
   Globe,
   Home,
@@ -21,7 +19,7 @@ import {
   LayoutTemplate,
   Server,
 } from "lucide-react";
-import { projectDetailsById } from "./src/projects/index.jsx";
+import { ProjectGallery } from "./src/projects/ProjectGallery.jsx";
 
 const dict = {
   es: {
@@ -39,13 +37,11 @@ Me motiva aprender nuevas tecnologías, enfrentar desafíos que exijan pensar co
     database: "Base de Datos",
     tools: "Herramientas",
     projectsTitle: "Proyectos",
-    viewCode: "Ver Código",
     visitRepo: "Visitar repo",
-    viewMore: "Ver más",
     visitPage: "Visitar página",
     directDownload: "Descarga directa",
     projectDetails: "Detalle del proyecto",
-    close: "Cerrar",
+    inDevelopment: "En desarrollo",
     photoPlaceholder: "ESPACIO PARA FOTO",
     contact: {
       button: "Contáctame",
@@ -79,13 +75,11 @@ I am motivated by learning new technologies, taking on challenges that require t
     database: "Databases",
     tools: "Tools",
     projectsTitle: "Projects",
-    viewCode: "View Code",
     visitRepo: "Visit repo",
-    viewMore: "View more",
     visitPage: "Visit page",
     directDownload: "Direct download",
     projectDetails: "Project details",
-    close: "Close",
+    inDevelopment: "In development",
     photoPlaceholder: "PHOTO SPACE",
     contact: {
       button: "Contact me",
@@ -185,18 +179,21 @@ const techIconClasses = {
 const projectsData = [
   {
     id: 1,
-    title: "TCG-Tournament",
-    subtitleES: "Gestor de torneos para Juegos de Cartas",
-    subtitleEN: "Card game tournament manager",
+    title: "GITCFD",
+    subtitleES: "Hojas de cálculo para theorycraft de Genshin Impact",
+    subtitleEN: "Spreadsheets for Genshin Impact theorycrafting",
     descES:
-      `Una plataforma integral estructurada como Software as a Service (SaaS) diseñada para la gestión logística de torneos de juegos de cartas coleccionables (TCG). El producto se desarrolló para comercializarse mediante un modelo de suscripción mensual, con una arquitectura escalable pensada para soportar una fase beta de implementación en aproximadamente 200 tiendas locales. La herramienta automatiza la carga administrativa de los organizadores y mejora la experiencia competitiva de los jugadores.`,
+      "Editor web de hojas de cálculo para modelar equipos y estimar daño en Genshin Impact. Puedes escribir fórmulas con referencias a personajes, talentos, equipamiento y enemigos. La plantilla de Furina muestra cómo se combinan esos datos para calcular el daño promedio de un golpe.",
     descEN:
-      `A comprehensive platform structured as a Software as a Service (SaaS), designed for the logistical management of Trading Card Game (TCG) tournaments. The product was developed for commercialization through a monthly subscription model, featuring a scalable architecture designed to support a beta rollout phase across approximately 200 local stores. The tool automates the administrative workload for organizers and enhances the competitive experience for players.`,
-    tech: ["Node.js", "Express", "MongoDB"],
-    link: "https://github.com/MalasTripas123/TCG-tournament",
-    linkDeployed: "https://tcg-tour.onrender.com/",
+      "A web spreadsheet editor for modeling teams and estimating damage in Genshin Impact. Write formulas that reference characters, talents, gear, and enemies. The Furina template shows how those inputs combine to calculate average damage for a single hit.",
+    inDevelopment: true,
+    tech: ["React", "TypeScript", "Tailwind CSS", "ExcelJS"],
+    link: "",
+    linkDeployed: "https://gitcfd.vercel.app/",
     linkDirectDownload: "",
-    image: "/tcg-tournament-preview.png",
+    image: "/gitcfd-cover.jpg",
+    imageAltES: "Plantilla de Furina en GITCFD con la fórmula de daño promedio, el resultado y el inspector",
+    imageAltEN: "Furina template in GITCFD showing the average damage formula, result, and inspector",
   },
   {
     id: 2,
@@ -230,18 +227,18 @@ const projectsData = [
   },
   {
     id: 4,
-    title: "Artifact Minmaxing",
-    subtitleES: "Herramienta de minmaxing para Genshin Impact",
-    subtitleEN: "Minmaxing tool for Genshin Impact",
+    title: "Reshape",
+    subtitleES: "Análisis de artefactos y planificación de builds para Genshin Impact",
+    subtitleEN: "Artifact analysis and build planning for Genshin Impact",
     descES:
-      `Una herramienta web avanzada diseñada para analizar y optimizar el equipamiento en Genshin Impact. La aplicación permite a los jugadores ingresar su UID para extraer datos en tiempo real mediante la API de Enka.Network. Su motor lógico evalúa los artefactos actuales de cada personaje, calcula su eficiencia en base a diferentes builds predeterminadas y proyecta el margen de mejora matemática posible (min-maxing). Es la herramienta ideal para descubrir qué tanto potencial oculto tienen los personajes.`,
+      "Reshape importa los personajes y su equipo desde Enka.Network a partir del UID. Permite evaluar la eficiencia de los artefactos, comparar el equipamiento actual con metas de atributos y simular la remodelación de piezas antes de invertir recursos en el juego.",
     descEN:
-      `An advanced web tool designed to analyze and optimize equipment in Genshin Impact. The application allows players to input their UID to fetch real-time data using the Enka.Network API. Its logic engine evaluates each character's current artifacts, calculates their efficiency based on various preset builds, and projects the mathematical margin for potential improvement (min-maxing). It is the ideal tool for discovering the hidden potential of any given character`,
-    tech: ["Node.js", "Express", "JavaScript"],
-    link: "https://github.com/MalasTripas123/artifact-minmaxing-frontend",
-    linkDeployed: "https://artifact-minmaxing.vercel.app/",
+      "Reshape uses a player's UID to import their characters and gear from Enka.Network. Players can evaluate artifact efficiency, compare their current gear with stat goals, and simulate reshaping pieces before spending resources in the game.",
+    tech: ["JavaScript", "Node.js", "Express", "MongoDB", "Enka.Network"],
+    link: "https://github.com/MalasTripas123/reshape-frontend",
+    linkDeployed: "https://www.reshape-genshin.quest/",
     linkDirectDownload: "",
-    image: "/artifact-minmaxing-preview.png",
+    image: "/reshape-preview.webp",
   },
 ];
 
@@ -343,9 +340,9 @@ export default function App() {
   });
   const [activeSection, setActiveSection] = useState("about");
   const [isProfileFlipped, setIsProfileFlipped] = useState(false);
+  const [isToolsOpen, setIsToolsOpen] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [showContactSuccess, setShowContactSuccess] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
   const [contactForm, setContactForm] = useState({
     name: "",
     email: "",
@@ -367,19 +364,18 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    if (!isContactOpen && !showContactSuccess && !selectedProject) return undefined;
+    if (!isContactOpen && !showContactSuccess) return undefined;
 
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         setIsContactOpen(false);
         setShowContactSuccess(false);
-        setSelectedProject(null);
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isContactOpen, showContactSuccess, selectedProject]);
+  }, [isContactOpen, showContactSuccess]);
 
   // Manejar el scroll para actualizar el menú activo
   useEffect(() => {
@@ -508,55 +504,13 @@ export default function App() {
     }
   };
 
-  const openExternalLink = (url) => {
-    if (!url) return;
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
-
-  const getProjectText = (project, field) =>
-    lang === "es" ? project[`${field}ES`] : project[`${field}EN`];
-
-  const getProjectSummary = (project) =>
-    getProjectText(project, "summary") || getProjectText(project, "desc");
-
-  const getProjectActions = (project) => [
-    project.link
-      ? {
-          key: "repo",
-          label: t.visitRepo || t.viewCode,
-          url: project.link,
-          icon: <Github className="w-4 h-4" />,
-        }
-      : null,
-    project.linkDeployed
-      ? {
-          key: "deployed",
-          label: t.visitPage,
-          url: project.linkDeployed,
-          icon: <ExternalLink className="w-4 h-4" />,
-        }
-      : null,
-    project.linkDirectDownload
-      ? {
-          key: "download",
-          label: t.directDownload,
-          url: project.linkDirectDownload,
-          icon: <Download className="w-4 h-4" />,
-        }
-      : null,
-  ].filter(Boolean);
-
-  const SelectedProjectDetail = selectedProject
-    ? projectDetailsById[selectedProject.id]
-    : null;
-
   return (
     <div className="portfolio-root relative isolate min-h-screen bg-[#050505] text-neutral-300 font-sans selection:bg-neutral-200 selection:text-black">
       <ParticlesBackground />
       <div className="portfolio-shell relative z-10 flex min-h-screen flex-col lg:flex-row max-w-[1800px] mx-auto">
         {/* TARJETA IZQUIERDA (Fija en Desktop) */}
         <aside className="profile-sidebar w-full max-w-full p-4 flex-shrink-0 z-20">
-          <div className="h-full w-full max-w-full overflow-hidden bg-[#111111]/95 rounded-[2rem] border border-neutral-800 p-5 lg:p-6 xl:p-7 flex flex-col shadow-2xl backdrop-blur-sm">
+          <div className="card-inset ornamented-card profile-card h-full w-full max-w-full overflow-hidden bg-[#111111]/95 p-5 lg:p-6 xl:p-7 flex flex-col shadow-2xl backdrop-blur-sm">
             {/* Espacio para Foto */}
             <button
               type="button"
@@ -579,7 +533,7 @@ export default function App() {
                   <img
                     src="/profile2.png"
                     alt="Foto de perfil alternativa"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-[center_35%]"
                   />
                 </span>
               </span>
@@ -749,211 +703,86 @@ export default function App() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
                 {stackData.map((category) => {
                   const isFeatured = category.id === "frontend";
+                  const isCollapsible = category.id === "tools";
+                  const heading = (
+                    <>
+                      <span className="shrink-0 p-3 bg-neutral-800 rounded-xl text-white group-hover:text-[#9D9DCC] group-hover:scale-110 transition-all" aria-hidden="true">
+                        {category.icon}
+                      </span>
+                      <span className="min-w-0">{t[category.id]}</span>
+                    </>
+                  );
+                  const techGrid = (
+                    <div className={`tech-grid grid gap-3 ${isFeatured ? "tech-grid--featured" : ""} ${isCollapsible ? "pt-7" : ""}`}>
+                      {category.items.map((item) => (
+                        <div
+                          key={item}
+                          className="card-inset tech-card group/tech bg-black/85 text-center font-medium text-neutral-300 transition-colors hover:text-[#9D9DCC] hover:bg-[#9D9DCC]/5"
+                        >
+                          <div
+                            className="tech-icon-frame mx-auto flex items-center justify-center rounded-lg border border-neutral-700 bg-neutral-900/90 transition-colors group-hover/tech:border-[#9D9DCC]/60"
+                            aria-hidden="true"
+                          >
+                            <i
+                              className={`tech-icon ${techIconClasses[item] ?? "devicon-devicon-plain colored"} leading-none`}
+                            ></i>
+                          </div>
+                          <span className="tech-name">{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  );
 
                   return (
                     <div
                       key={category.id}
-                      className={`stack-category group min-w-0 rounded-[2rem] border transition-colors ${
+                      className={`card-inset ornamented-card stack-category group min-w-0 transition-colors ${
+                        isFeatured || isCollapsible ? "md:col-span-2" : ""
+                      } ${
                         isFeatured
-                          ? "md:col-span-2 bg-[#151515]/95 border-[#9D9DCC]/55 p-7 lg:p-9 shadow-[0_0_40px_rgba(157,157,204,0.1)] hover:border-[#9D9DCC]"
-                          : "bg-[#111111]/95 border-neutral-800/80 p-7 lg:p-8 hover:bg-neutral-900 hover:border-[#9D9DCC]/70"
+                          ? "stack-category--featured bg-[#151515]/95 p-7 lg:p-9 shadow-[0_0_40px_rgba(157,157,204,0.1)]"
+                          : "bg-[#111111]/95 p-7 lg:p-8 hover:bg-neutral-900"
                       }`}
                     >
-                      <div className="flex min-w-0 items-center gap-4 mb-7">
-                        <div className="shrink-0 p-3 bg-neutral-800 rounded-xl text-white group-hover:text-[#9D9DCC] group-hover:scale-110 transition-all">
-                          {category.icon}
-                        </div>
-                        <h4 className="stack-category-title min-w-0 text-xl font-bold text-white tracking-wide">
-                          {t[category.id]}
-                        </h4>
-                      </div>
-                      <div
-                        className={`tech-grid grid gap-3 ${isFeatured ? "tech-grid--featured" : ""}`}
-                      >
-                        {category.items.map((item) => (
-                          <div
-                            key={item}
-                            className="tech-card group/tech rounded-2xl border border-neutral-700/50 bg-black/85 text-center font-medium text-neutral-300 transition-colors hover:border-[#9D9DCC]/70 hover:text-[#9D9DCC] hover:bg-[#9D9DCC]/5"
+                      <h4 className="stack-category-title min-w-0 text-xl font-bold text-white tracking-wide">
+                        {isCollapsible ? (
+                          <button
+                            type="button"
+                            aria-expanded={isToolsOpen}
+                            aria-controls="stack-tools"
+                            onClick={() => setIsToolsOpen((isOpen) => !isOpen)}
+                            className="flex w-full min-w-0 items-center gap-4 rounded-xl text-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9D9DCC]"
                           >
-                            <div
-                              className="tech-icon-frame mx-auto flex items-center justify-center rounded-lg border border-neutral-700 bg-neutral-900/90 transition-colors group-hover/tech:border-[#9D9DCC]/60"
-                              aria-hidden="true"
-                            >
-                              <i
-                                className={`tech-icon ${techIconClasses[item] ?? "devicon-devicon-plain colored"} leading-none`}
-                              ></i>
-                            </div>
-                            <span className="tech-name">{item}</span>
+                            {heading}
+                            <ChevronDown className="disclosure-chevron ms-auto h-5 w-5 shrink-0 text-[#9D9DCC]" aria-hidden="true" />
+                          </button>
+                        ) : (
+                          <span className="mb-7 flex min-w-0 items-center gap-4">{heading}</span>
+                        )}
+                      </h4>
+                      {isCollapsible ? (
+                        <div
+                          id="stack-tools"
+                          className="disclosure-content"
+                          inert={!isToolsOpen}
+                        >
+                          <div className="min-h-0 overflow-hidden">
+                            {techGrid}
                           </div>
-                        ))}
-                      </div>
+                        </div>
+                      ) : (
+                        techGrid
+                      )}
                     </div>
                   );
                 })}
               </div>
             </section>
 
-            {/* PROYECTOS */}
-            <section id="projects" className="scroll-mt-32 max-w-5xl pb-20">
-              <h3 className="text-3xl lg:text-4xl font-bold text-white mb-10 flex items-center gap-4">
-                <span className="w-8 h-[3px] bg-[#9D9DCC] rounded-full"></span>
-                {t.projectsTitle}
-              </h3>
-
-              <div className="space-y-8">
-                {projectsData.map((project) => (
-                  <div
-                    key={project.id}
-                    className="group p-6 lg:p-8 bg-[#111111] border border-neutral-800/80 rounded-[2rem] hover:border-[#9D9DCC]/70 hover:shadow-[0_0_34px_rgba(157,157,204,0.1)] transition-all flex flex-col md:flex-row gap-8 items-center md:items-start"
-                  >
-                    <div className="w-full md:w-2/5 aspect-video bg-neutral-800 rounded-2xl overflow-hidden border border-neutral-700 relative">
-                      <div className="absolute inset-0 bg-gradient-to-tr from-neutral-800 to-neutral-700 flex items-center justify-center group-hover:scale-105 transition-transform duration-700">
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="w-full h-full object-cover"
-                        />
-                        {/* <Code2 className="w-12 h-12 text-neutral-500 opacity-50 group-hover:text-[#9D9DCC] transition-colors" /> */}
-                      </div>
-                    </div>
-
-                    <div className="flex-1 flex flex-col h-full">
-                      <h4 className="text-2xl font-bold text-white mb-4 group-hover:text-[#9D9DCC] transition-colors">
-                        {project.title}
-                      </h4>
-                      <h5 className="text-sm font-bold text-neutral-400 uppercase tracking-wide mb-3">
-                        {getProjectText(project, "subtitle")}
-                      </h5>
-                      <p className="project-card-summary text-neutral-400 mb-6 leading-relaxed flex-1">
-                        {getProjectSummary(project)}
-                      </p>
-                      <div className="flex flex-wrap gap-2 mb-8">
-                        {project.tech.map((tech) => (
-                          <span
-                            key={tech}
-                            className="text-xs font-bold px-3 py-1.5 bg-neutral-800 text-neutral-300 rounded-lg group-hover:bg-[#9D9DCC]/10 group-hover:text-[#9D9DCC] transition-colors"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="flex flex-wrap gap-3">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedProject(project)}
-                          className="flex items-center gap-2 px-5 py-3 bg-white text-black hover:bg-[#9D9DCC] rounded-xl text-sm font-bold transition-all hover:shadow-[0_0_24px_rgba(157,157,204,0.18)] active:scale-95"
-                        >
-                          <BookOpen className="w-4 h-4" />
-                          {t.viewMore}
-                        </button>
-                        {getProjectActions(project).map((action) => (
-                          <button
-                            key={action.key}
-                            type="button"
-                            onClick={() => openExternalLink(action.url)}
-                            className="flex items-center gap-2 px-5 py-3 bg-neutral-800 hover:bg-[#9D9DCC] hover:text-black rounded-xl text-sm font-bold text-white transition-all hover:shadow-[0_0_24px_rgba(157,157,204,0.18)] active:scale-95"
-                          >
-                            {action.icon}
-                            {action.label}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
+            <ProjectGallery projects={projectsData} lang={lang} labels={t} />
           </div>
         </main>
       </div>
-
-      {selectedProject && (
-        <div
-          className="project-modal fixed inset-0 z-[90] flex items-center justify-center px-4 py-6"
-          role="presentation"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              setSelectedProject(null);
-            }
-          }}
-        >
-          <article
-            className="project-modal__panel max-h-[88vh] w-full max-w-5xl overflow-y-auto rounded-[1.75rem] p-5 shadow-2xl sm:p-6 lg:p-8"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-modal-title"
-          >
-            <div className="mb-6 flex items-start justify-between gap-4">
-              <div>
-                <span className="mb-2 block text-xs font-bold uppercase tracking-[0.22em] text-[#9D9DCC]">
-                  {t.projectDetails}
-                </span>
-                <h3
-                  id="project-modal-title"
-                  className="text-3xl font-bold text-white"
-                >
-                  {selectedProject.title}
-                </h3>
-                <p className="mt-2 text-sm font-bold uppercase tracking-wide text-neutral-400">
-                  {getProjectText(selectedProject, "subtitle")}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-neutral-700/50 bg-neutral-800/60 text-neutral-300 transition-colors hover:border-[#9D9DCC]/70 hover:bg-[#9D9DCC]/15 hover:text-[#9D9DCC]"
-                aria-label={t.close}
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="project-modal__hero mb-6 overflow-hidden rounded-2xl border border-neutral-700/60 bg-neutral-900">
-              <img
-                src={selectedProject.image}
-                alt={selectedProject.title}
-                className="h-full w-full object-cover"
-              />
-            </div>
-
-            <div className="mb-7 flex flex-wrap gap-2">
-              {selectedProject.tech.map((tech) => (
-                <span
-                  key={tech}
-                  className="text-xs font-bold px-3 py-1.5 bg-neutral-800 text-neutral-300 rounded-lg"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-
-            <div className="mb-8 flex flex-wrap gap-3">
-              {getProjectActions(selectedProject).map((action) => (
-                <button
-                  key={action.key}
-                  type="button"
-                  onClick={() => openExternalLink(action.url)}
-                  className="flex items-center gap-2 px-5 py-3 bg-neutral-800 hover:bg-[#9D9DCC] hover:text-black rounded-xl text-sm font-bold text-white transition-all hover:shadow-[0_0_24px_rgba(157,157,204,0.18)] active:scale-95"
-                >
-                  {action.icon}
-                  {action.label}
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              ))}
-            </div>
-
-            <div className="project-detail-content">
-              {SelectedProjectDetail ? (
-                <SelectedProjectDetail lang={lang} project={selectedProject} />
-              ) : (
-                <p className="text-neutral-400">
-                  {getProjectText(selectedProject, "desc")}
-                </p>
-              )}
-            </div>
-          </article>
-        </div>
-      )}
 
       {isContactOpen && (
         <div

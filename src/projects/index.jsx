@@ -1,11 +1,11 @@
-import { ArtifactMinmaxingDetail } from "./ArtifactMinmaxing.jsx";
 import { FlotanteDetail } from "./Flotante.jsx";
-import { TCGTournamentDetail } from "./TCGTournament.jsx";
+import { GITCFDDetail } from "./GITCFD.jsx";
+import { ReshapeDetail } from "./Reshape.jsx";
 import { XploracionDetail } from "./Xploracion.jsx";
 
 export const projectDetailsById = {
-  1: TCGTournamentDetail,
+  1: GITCFDDetail,
   2: XploracionDetail,
   3: FlotanteDetail,
-  4: ArtifactMinmaxingDetail,
+  4: ReshapeDetail,
 };

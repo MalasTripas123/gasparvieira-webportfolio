@@ -1,7 +1,7 @@
 export function ProjectSection({ title, children }) {
   return (
     <section className="project-detail-section">
-      <h4>{title}</h4>
+      <h5>{title}</h5>
       {children}
     </section>
   );
@@ -22,7 +22,7 @@ export function ProjectMediaGrid({ items }) {
     <div className="project-media-grid">
       {items.map((item) => (
         <figure key={item.src} className="project-media-item">
-          <img src={item.src} alt={item.alt} />
+          <img src={item.src} alt={item.alt} loading="lazy" />
           {item.caption && <figcaption>{item.caption}</figcaption>}
         </figure>
       ))}
