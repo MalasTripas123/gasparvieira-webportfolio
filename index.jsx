@@ -20,6 +20,7 @@ import {
   Server,
 } from "lucide-react";
 import { ProjectGallery } from "./src/projects/ProjectGallery.jsx";
+import { AboutCat } from "./src/AboutCat.jsx";
 
 const dict = {
   es: {
@@ -413,13 +414,19 @@ export default function App() {
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
     if (element) {
+      setActiveSection(id);
+
+      if (window.matchMedia("(min-width: 700px)").matches) {
+        element.scrollIntoView({ block: "start", behavior: "smooth" });
+        return;
+      }
+
       const header = document.querySelector("header");
       const headerOffset = (header?.offsetHeight ?? 100) + 24;
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition =
         elementPosition + window.pageYOffset - headerOffset;
 
-      setActiveSection(id);
       window.scrollTo({
         top: offsetPosition,
         behavior: "smooth",
@@ -691,6 +698,7 @@ export default function App() {
               <p className="text-lg lg:text-xl text-neutral-400 leading-relaxed font-light">
                 {t.aboutText}
               </p>
+              <AboutCat />
             </section>
 
             {/* STACK */}
